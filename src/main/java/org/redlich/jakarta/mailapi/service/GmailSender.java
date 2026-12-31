@@ -26,8 +26,6 @@ public class GmailSender {
         }
 
     public void send(EmailRequest request) throws MessagingException {
-        System.out.println(username);
-        System.out.println(appPassword);
         if (username == null || username.isBlank() || appPassword == null || appPassword.isBlank()) {
             throw new IllegalStateException("GMAIL_USERNAME and GMAIL_APP_PASSWORD environment variables must be set.");
             }
@@ -62,4 +60,3 @@ public class GmailSender {
         Transport.send(message);
         }
     }
-

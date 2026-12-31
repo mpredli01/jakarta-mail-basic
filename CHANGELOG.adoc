@@ -5,3 +5,10 @@
 === December 30, 2026
 
 * Introduce the `CHANGELOG.adoc` file.
+
+=== December 31, 2026
+
+* Add `glassfish.properties` file to define port 8081
+* Adjust port numbers in the `mail.http` file accordingly for the application running on GlassFish 9.0.0-M5.
+* Remove `System.out.println()` statements that displayed the values from the `$GMAIL_USERNAME` and `$GMAIL_APP_PASSWORD` environmental variables.
+* Cleanup of source code formatting.

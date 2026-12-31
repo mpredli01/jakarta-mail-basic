@@ -25,23 +25,25 @@ public class EmailResource {
             return Response.status(Response.Status.BAD_REQUEST)
                     .entity(new EmailResponse("error", "Fields 'to', 'subject', and 'body' are required."))
                     .build();
-        }
+            }
 
         try {
             gmailSender.send(request);
             return Response.ok(new EmailResponse("sent", "Email dispatched to " + request.getTo())).build();
-        } catch (IllegalStateException e) {
+            }
+        catch (IllegalStateException e) {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
                     .entity(new EmailResponse("error", e.getMessage()))
                     .build();
-        } catch (MessagingException e) {
+            }
+        catch (MessagingException e) {
             return Response.status(Response.Status.BAD_GATEWAY)
                     .entity(new EmailResponse("error", "SMTP error while sending email: " + e.getMessage()))
                     .build();
+            }
         }
-    }
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
+        }
     }
-}
